@@ -1,1 +1,0 @@
-# vendora-ai
