@@ -1,4 +1,31 @@
+# Secrets
 .env
+.env.*
+
+# Python cache
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.egg-info/
+
+# Virtual environment (CRITICAL - yüzlerce MB olabilir)
+venv/
+.venv/
+env/
+
+# Tests
+tests/
+
+# Git
+.git/
+.gitignore
+
+# CI/CD & Docker config
+.github/
+docker-compose*.yml
+Dockerfile
+
+# Docs
 *.md

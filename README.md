@@ -129,7 +129,7 @@ Accepts a natural language question and returns a structured analysis.
 
 ```bash
 # Navigate to the agent directory
-cd "Text to SQL Agent"
+cd vendora-ai
 
 # Create and activate a virtual environment
 python -m venv venv
@@ -175,7 +175,7 @@ OPENAI_API_KEY=sk-proj-...
 # Database
 DB_HOST=localhost           # Use 'postgres' when running inside Docker
 DB_PORT=5432
-DB_NAME=ecommerce_analytics_platform_db
+DB_NAME=vendora_db
 DB_USER=postgres
 DB_PASSWORD=your_db_password
 ```
@@ -185,7 +185,7 @@ DB_PASSWORD=your_db_password
 ## Project Structure
 
 ```
-Text to SQL Agent/
+vendora-ai/
 ├── api.py              # FastAPI app, /chat endpoint, rate limiting
 ├── graph.py            # LangGraph StateGraph definition and node wiring
 ├── state.py            # AgentState TypedDict — shared state across all nodes
