@@ -10,8 +10,33 @@ env:
   REGISTRY: ghcr.io
 
 jobs:
+  # ── 1. PYTHON TESTS ──────────────────────────────────────────────────────────
+  test:
+    name: Python Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest pytest-asyncio httpx pytest-mock
+        working-directory: vendora-ai
+
+      - name: Run tests
+        run: pytest tests/ -v --tb=short
+        working-directory: vendora-ai
+
+  # ── 2. BUILD & PUSH (sadece test geçerse) ────────────────────────────────────
   build-push:
     name: Build & Push
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -45,6 +70,7 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+  # ── 3. DEPLOY ────────────────────────────────────────────────────────────────
   deploy:
     name: Deploy to Production
     needs: build-push
@@ -60,6 +86,6 @@ jobs:
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: |
             cd ~/vendora
-            docker compose  pull
-            docker compose -d
+            docker compose pull
+            docker compose up -d
             docker image prune -f
