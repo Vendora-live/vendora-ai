@@ -1,12 +1,12 @@
 name: CI — AI Agent
 
 # Checks only, never deploys. Runs on every branch and every PR;
-# release.yml calls it before building and deploying.
+# on main and on tags release.yml calls it before building the image.
 # tests/test_security_attacks.py is a live suite (needs the running agent + LLM
 # at 127.0.0.1:8000), so it is run by hand, not here.
 on:
   push:
-    branches: ['**']   # all branches, not tags (release.yml covers tags)
+    branches: ['**', '!main']   # release.yml covers main and tags (both at once would cancel each other)
   pull_request:
   workflow_call:
 

@@ -1,10 +1,12 @@
 name: Release — AI Agent
 
-# Manual only: "Run workflow" in the Actions tab, or push a v* tag.
-# Runs the full CI first, then pushes the image. Deploy moves to SSM Run Command in Asama 4.
+# Every merge to main (also: "Run workflow" by hand, or a v* tag).
+# Runs the full CI first, then pushes the image. Nothing is deployed: the tag goes
+# into terraform.tfvars by hand. Deploy moves to SSM Run Command in Asama 4.
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     tags: ['v*']
 
 concurrency:
